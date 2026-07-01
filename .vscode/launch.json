@@ -1,0 +1,55 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch Frontend",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}/client",
+            "preLaunchTask": "npm: client dev",
+            "timeout": 20000
+        },
+        {
+            "name": "Launch Frontend (Edge)",
+            "type": "msedge",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}/client",
+            "preLaunchTask": "npm: client dev",
+            "timeout": 20000
+        },
+        {
+            "name": "Debug Backend",
+            "type": "node",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/server",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": [
+                "run",
+                "dev"
+            ],
+            "console": "integratedTerminal",
+            "envFile": "${workspaceFolder}/server/.env"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Launch Full Stack (Chrome)",
+            "configurations": [
+                "Launch Frontend",
+                "Debug Backend"
+            ]
+        },
+        {
+            "name": "Launch Full Stack (Edge)",
+            "configurations": [
+                "Launch Frontend (Edge)",
+                "Debug Backend"
+            ]
+        }
+    ]
+}

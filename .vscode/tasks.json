@@ -1,0 +1,53 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "npm: install all",
+            "type": "npm",
+            "script": "install-all",
+            "problemMatcher": []
+        },
+        {
+            "label": "npm: client dev",
+            "type": "npm",
+            "script": "dev",
+            "path": "client",
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "custom",
+                "pattern": {
+                    "regexp": "^$"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "vite",
+                    "endsPattern": "ready in"
+                }
+            }
+        },
+        {
+            "label": "npm: server dev",
+            "type": "npm",
+            "script": "dev",
+            "path": "server",
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "custom",
+                "pattern": {
+                    "regexp": "^$"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "nodemon|node",
+                    "endsPattern": "listening|running|started"
+                }
+            }
+        },
+        {
+            "label": "npm: dev",
+            "type": "npm",
+            "script": "dev",
+            "problemMatcher": []
+        }
+    ]
+}
